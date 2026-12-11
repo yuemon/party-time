@@ -9,7 +9,7 @@ const PT=(()=>{
  const state={screen:'home',game:null};
  function register(g){games.push(g);if(state.booted)renderTiles()}
  function renderTiles(){$('tiles').innerHTML=games.map(g=>`<button class="tile game" data-game="${g.id}"><div class="art">${g.art()}</div><b class="C">${g.title}</b><small>${g.blurb}</small><span class="go">${PTArt.ICON.play}</span></button>`).join('')+
-  `<div class="tile soon" aria-disabled="true"><div class="art">${PTArt.ICON.lock}</div><b class="C">More games<br>coming soon</b><small>Freeze dance, Mirror Buddy…</small></div>`;
+  `<div class="tile soon" aria-disabled="true"><div class="art">${PTArt.ICON.lock}</div><b class="C">More games<br>coming soon</b><small>Bubble pop, Freeze dance…</small></div>`;
   $('tiles').querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>openGame(b.dataset.game))}
  function setTest(on){test=!!on;try{localStorage.setItem('ptTest',test?'1':'0')}catch(e){}document.body.classList.toggle('test',test);
   const b=$('btnTest');b.innerHTML=PTArt.ICON.bug+(test?'Test mode: ON':'Test mode');b.classList.toggle('on',test);b.setAttribute('aria-pressed',test)}
@@ -18,7 +18,7 @@ const PT=(()=>{
  async function keepAwake(){try{if(navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
  // --- synthetic people (demo / automated tests only: ?synth=1) ---
  const SY={people:null,auto:{},rng:PTSynth.rng(11)};
- function synthFrame(t){const n=test?1:(state.count||4);
+ function synthFrame(t){if(SY.custom)return SY.custom(t)||[];const n=test?1:(state.count||4);
   if(!SY.people||SY.people.length!==n)SY.people=Array.from({length:n},(_,i)=>({cx:1-(i+0.5)/n,H:[0.4,0.46,0.5,0.56][i%4]*(n===1?1.2:1),footY:0.84,move:'neutral'}));
   return SY.people.map((p,i)=>{if(p.absent)return null;let mv=p.move;const a=SY.auto[i];
    if(a&&state.round){const R=state.round,dt=t-R.t0,need=R.need[i]||R.moves;
@@ -42,7 +42,7 @@ const PT=(()=>{
   const dets=f.poses.map(lm=>({lm,sx:PTStage.screenX(lm)}));
   if(f.synth)dets.forEach((d,i)=>PTStage.drawPerson(PTStage.toScreen(d.lm),i));
   frameFn&&frameFn(f,dets);PTStage.drawFx()}
- function goHome(){PTVoice.stop();PTPose.stop();frameFn=null;state.round=null;state.lobby=null;state.game=null;$('layer').innerHTML='';$('stage').className='scr';try{wake&&wake.release()}catch(e){}wake=null;show('home')}
+ function goHome(){SY.custom=null;PTVoice.stop();PTPose.stop();frameFn=null;state.round=null;state.lobby=null;state.game=null;$('layer').innerHTML='';$('stage').className='scr';try{wake&&wake.release()}catch(e){}wake=null;show('home')}
  async function openGame(id){if(starting)return;starting=true;PTSfx.unlock();PTVoice.prime();
   const g=games.find(x=>x.id===id);state.game=id;$('layer').innerHTML='';
   const ctx={get test(){return test},setTest:v=>{setTest(v)},fast:opts.fast,synth:opts.synth,state,stage:PTStage,layer:$('layer'),stageEl:$('stage'),

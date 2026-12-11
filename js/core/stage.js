@@ -7,6 +7,7 @@ const PTStage=(()=>{
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;off.width=W;off.height=H;bgCache=null}}
  function setMap(vw,vh){const s=W/vw,h=vh*s,oy=h<H?H-h:(H-h)/2;const k=W+'x'+H+':'+vw+'x'+vh;if(map.k!==k)bgCache=null;map={s,ox:0,oy,vw,vh,k}}
  // landmark (video coords, un-mirrored) -> canvas px (mirrored like a mirror)
+ function fromScreen(x,y){return {x:(W-x-map.ox)/(map.vw*map.s),y:(y-map.oy)/(map.vh*map.s)}}
  function toScreen(lm){return lm.map(l=>({x:W-(l.x*map.vw*map.s+map.ox),y:l.y*map.vh*map.s+map.oy,v:l.visibility==null?1:l.visibility}))}
  function screenX(lm){const a=lm[23],b=lm[24],c=lm[11],d=lm[12];const x=(a.x+b.x+c.x+d.x)/4;return (W-(x*map.vw*map.s+map.ox))/W}
  function scaleOf(p){const D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);const ms={x:(p[11].x+p[12].x)/2,y:(p[11].y+p[12].y)/2},mh={x:(p[23].x+p[24].x)/2,y:(p[23].y+p[24].y)/2};
@@ -51,7 +52,7 @@ const PTStage=(()=>{
  function suit(p,col,o={}){const {S,ms,mh}=scaleOf(p),g=octx;if(!(S>4))return null;
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.globalCompositeOperation='source-over';
   // slim cape hanging from the shoulders, flaring a little, down to about the knees (drawn first, then cut where the body is)
-  if(p[11].v>0.35&&p[12].v>0.35){const L=p[11],R=p[12],dx=(L.x-R.x),cx=ms.x;const bottom=mh.y+0.62*S,half=Math.abs(dx)*0.72;
+  if(o.cape!==false&&p[11].v>0.35&&p[12].v>0.35){const L=p[11],R=p[12],dx=(L.x-R.x),cx=ms.x;const bottom=mh.y+0.62*S,half=Math.abs(dx)*0.72;
    g.fillStyle=col.hex;g.globalAlpha=.9;g.beginPath();g.moveTo(L.x,L.y);g.lineTo(R.x,R.y);
    g.quadraticCurveTo(cx-Math.sign(dx)*half*1.05,(R.y+bottom)/2,cx-Math.sign(dx)*half,bottom);g.quadraticCurveTo(cx,bottom+0.12*S,cx+Math.sign(dx)*half,bottom);
    g.quadraticCurveTo(cx+Math.sign(dx)*half*1.05,(L.y+bottom)/2,L.x,L.y);g.fill();
@@ -93,6 +94,6 @@ const PTStage=(()=>{
   ctx.fillStyle=s.color.hex+'26';ctx.fillRect(x0,0,W/n,H);ctx.strokeStyle=s.color.hex;ctx.lineWidth=4*dpr;ctx.setLineDash([16*dpr,12*dpr]);ctx.strokeRect(x0+6*dpr,6*dpr,W/n-12*dpr,H-12*dpr);ctx.setLineDash([]);
   const cx=x0+W/n/2,cy=H*0.9;ctx.lineWidth=10*dpr;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx-26*dpr,cy-16*dpr);ctx.lineTo(cx+26*dpr,cy+16*dpr);ctx.moveTo(cx+26*dpr,cy-16*dpr);ctx.lineTo(cx-26*dpr,cy+16*dpr);ctx.stroke()})}
  function clear(){ctx.fillStyle='#0B0D10';ctx.fillRect(0,0,W,H)}
- return {init,resize,setMap,toScreen,screenX,drawVideo,drawRoom,drawPerson,suit,tag,badge,arrow,sparkle,drawFx,zones,clear,star,
+ return {init,resize,setMap,toScreen,fromScreen,screenX,drawVideo,drawRoom,drawPerson,suit,tag,badge,arrow,sparkle,drawFx,zones,clear,star,
   get W(){return W},get H(){return H},get dpr(){return dpr},get ctx(){return ctx},scaleOf};
 })();

@@ -9,7 +9,7 @@ const PTLobby=(()=>{
  function run(ctx,o={}){return new Promise(resolve=>{
   const prev=o.prev||[];let L;
   function make(){const n=ctx.test?1:(ctx.state.count||o.count||4);ctx.state.count=ctx.test?ctx.state.count:n;
-   const s=PTPlayers.create(n);s.forEach((x,i)=>{const p=prev[i];if(p&&!ctx.test){x.name=p.name;x.level=p.level}});
+   const s=PTPlayers.create(n,{joined:!!o.autoJoin});s.forEach((x,i)=>{const p=prev[i];if(p&&!ctx.test){x.name=p.name;x.level=p.level}});
    L={slots:s,phase:'join',ask:-1,step:null,manual:null,noVoice:false,said:{}};ctx.state.lobby=L;ctx.setNumPoses(ctx.test?1:4);render()}
   const lay=ctx.layer;
   function render(){const t=ctx.test;
@@ -33,14 +33,14 @@ const PTLobby=(()=>{
   function update(){const n=L.slots.filter(s=>s.joined).length;
    L.slots.forEach(s=>{const c=lay.querySelector(`.card[data-i="${s.id}"]`);if(!c)return;c.classList.toggle('joined',s.joined);c.classList.toggle('ask',L.ask===s.id);
     c.querySelector('.name').textContent=s.name;c.querySelectorAll('.lvl').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===s.level));
-    c.querySelector('.st').innerHTML=s.joined?'✓ Ready':(ctx.test?'Step into view':(s.lm?PTArt.ICON.hand+'Wave!':'Wave or tap to join'))});
+    c.querySelector('.st').innerHTML=o.autoJoin?`Turn ${s.id+1}`:s.joined?'✓ Ready':(ctx.test?'Step into view':(s.lm?PTArt.ICON.hand+'Wave!':'Wave or tap to join'))});
    const go=lay.querySelector('#lbGo');if(go)go.disabled=!n||L.phase!=='join';
-   const say=lay.querySelector('#lbSay');if(say&&L.phase==='join')say.innerHTML=ctx.test?'Test mode: <em>step into view</em>, then Go':(n?`${n} player${n>1?'s':''} ready! Tap <em>Go</em>`:'Stand on a colour &amp; <em>wave!</em>');else if(say&&L.phase==='names')say.innerHTML='Your turn? <em>Say your name!</em>'}
+   const say=lay.querySelector('#lbSay');if(say&&L.phase==='join')say.innerHTML=o.autoJoin?(ctx.test?'Test mode: tap <em>Go</em> to play':`${n} player${n>1?'s':''} · take turns! Tap <em>Go</em>`):ctx.test?'Test mode: <em>step into view</em>, then Go':(n?`${n} player${n>1?'s':''} ready! Tap <em>Go</em>`:'Stand on a colour &amp; <em>wave!</em>');else if(say&&L.phase==='names')say.innerHTML='Your turn? <em>Say your name!</em>'}
   function joined(s){PTSfx.join();update();if(!L.said[s.id]){L.said[s.id]=1;PTVoice.say(ctx.test?'I can see you!':`${s.color.name} player is in!`)}}
   function frame(f,dets){const t=f.t;PTPlayers.assign(L.slots,dets,t);
-   if(L.phase==='join'){PTPlayers.claim(L.slots,{auto:ctx.test}).forEach(joined);if(!ctx.test)PTStage.zones(L.slots,t)}
+   if(L.phase==='join'&&!o.autoJoin){PTPlayers.claim(L.slots,{auto:ctx.test}).forEach(joined);if(!ctx.test)PTStage.zones(L.slots,t)}
    L.slots.forEach(s=>{if(!s.lm)return;const p=PTStage.toScreen(s.lm);
-    if(s.joined){PTStage.suit(p,s.color,{highlight:L.ask===s.id&&Math.floor(t/350)%2===0});const box=PTStage.tag(p,s,s.color);if(L.ask===s.id)PTStage.arrow(box,t)}
+    if(s.joined){PTStage.suit(p,s.color,{...(o.suit||{}),highlight:L.ask===s.id&&Math.floor(t/350)%2===0});const box=PTStage.tag(p,s,s.color);if(L.ask===s.id)PTStage.arrow(box,t)}
     else PTStage.tag(p,{name:'Wave!'},s.color)});
    if(!L.tick||t-L.tick>400){L.tick=t;update()}}
   ctx.setFrame(frame);make();
