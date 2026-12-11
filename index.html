@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0B0D10">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Party Time">
+<title>Party Time</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head><body>
+<div class="testBadge">TEST MODE · 1 player</div>
+<section id="home" class="scr">
+ <header class="top"><h1 class="logo C">Party Time<small>with Buddy</small></h1>
+  <button id="btnTest" class="pill" aria-pressed="false"></button><button id="btnMute" class="pill" aria-label="Sound"></button></header>
+ <div class="homeMain"><div class="homeBuddy" id="homeBuddy"></div><div class="tiles" id="tiles"></div></div>
+ <div class="homeFoot">Camera games for up to 4 players · stand the tablet sideways 3–4 m away · video never leaves this tablet</div>
+</section>
+<section id="stage" class="scr" hidden><canvas id="cv"></canvas><video id="vd" playsinline muted autoplay></video><div id="layer"></div></section>
+<dialog id="dlgName"><form method="dialog"><div class="C" style="font-size:30px">Type a name</div><input id="inName" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+ <div class="row"><button class="btn ghost" value="cancel">Cancel</button><button class="btn" value="ok" id="nameOk">OK</button></div></form></dialog>
+<div id="rotate"><div id="rotBuddy" style="width:160px"></div><div class="C">Turn the tablet sideways</div></div>
+<script src="js/core/moves.js"></script>
+<script src="js/core/parse.js"></script>
+<script src="js/core/synth.js"></script>
+<script src="js/core/players.js"></script>
+<script src="js/core/voice.js"></script>
+<script src="js/core/sfx.js"></script>
+<script src="js/core/art.js"></script>
+<script src="js/core/pose.js"></script>
+<script src="js/core/stage.js"></script>
+<script src="js/core/lobby.js"></script>
+<script src="js/app.js"></script>
+<script src="js/games/simon/engine.js"></script>
+<script src="js/games/simon/ui.js"></script>
+<script>PT.boot()</script>
+</body></html>
