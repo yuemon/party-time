@@ -99,5 +99,5 @@ function podium(ctx,players,scores){return new Promise(resolve=>{
  lay.querySelector('#pdHome').onclick=()=>{ctx.home();resolve('home')};
  lay.querySelector('#pdAgain').onclick=()=>{PTVoice.stop();resolve('again')};
  lay.querySelector('#pdNew').onclick=()=>{PTVoice.stop();ctx.stageEl.classList.remove('withPanel');resolve('new')}})}
-PT.register({id:'simon',title:'Simon Says',blurb:'Do it only when Simon says!',art:()=>A.buddy('handsOnHead',{cape:'#8E3DFF'})+A.move('handsUp'),start});
+PT.register({id:'simon',title:'Simon Says',blurb:'Do it only when Simon says!',players:{min:1,max:4,tip:'Stand 3–4 m back so your whole body is in view.'},art:()=>A.buddy('handsOnHead',{cape:'#8E3DFF'})+A.move('handsUp'),start});
 })();

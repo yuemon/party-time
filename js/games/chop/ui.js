@@ -173,5 +173,5 @@ function synthDriver(ctx,C){const rng=PTSynth.rng(5);let plan=[],rest=0,held=[nu
   held.forEach((h,k)=>{if(!h)return;const wi=k?16:15,ei=k?14:13,si=k?12:11,lm=PTStage.fromScreen(h.x*Hc,h.y*Hc);
    [wi,wi+2,wi+4,wi+6].forEach(j=>{base[j].x=lm.x;base[j].y=lm.y});base[ei].x=(base[si].x+lm.x)/2+(k?-0.02:0.02);base[ei].y=(base[si].y+lm.y)/2+0.05});
   return [base]}}
-PT.register({id:'chop',title:'Ninja Chop',blurb:'Chop the fruit, dodge the bombs!',art:()=>CA.tile,start});
+PT.register({id:'chop',title:'Ninja Chop',blurb:'Chop the fruit, dodge the bombs!',players:{min:1,max:4,tip:'Players take turns, one at a time, about 2 m back.'},art:()=>CA.tile,start});
 })();

@@ -16,8 +16,9 @@
  <header class="top"><h1 class="logo C">Party Time<small>with Buddy</small></h1>
   <button id="btnTest" class="pill" aria-pressed="false"></button><button id="btnMute" class="pill" aria-label="Sound"></button></header>
  <div class="homeMain"><div class="homeBuddy" id="homeBuddy"></div><div class="tiles" id="tiles"></div></div>
- <div class="homeFoot">Camera games for up to 4 players · Simon Says: stand 3–4 m back · Ninja Chop: one at a time, about 2 m back · video never leaves this tablet</div>
+ <div class="homeFoot">Camera games for up to 4 players · Simon Says: stand 3–4 m back · Ninja Chop: one at a time · Rocket Race: side by side, heads and hands in view · video never leaves this tablet</div>
 </section>
+<section id="count" class="scr" hidden></section>
 <section id="stage" class="scr" hidden><canvas id="cv"></canvas><video id="vd" playsinline muted autoplay></video><div id="layer"></div></section>
 <dialog id="dlgName"><form method="dialog"><div class="C" style="font-size:30px">Type a name</div><input id="inName" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done">
  <div class="row"><button class="btn ghost" value="cancel">Cancel</button><button class="btn" value="ok" id="nameOk">OK</button></div></form></dialog>
@@ -38,5 +39,8 @@
 <script src="js/games/chop/engine.js"></script>
 <script src="js/games/chop/art.js"></script>
 <script src="js/games/chop/ui.js"></script>
+<script src="js/games/rocket/engine.js"></script>
+<script src="js/games/rocket/art.js"></script>
+<script src="js/games/rocket/ui.js"></script>
 <script>PT.boot()</script>
 </body></html>

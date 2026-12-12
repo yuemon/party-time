@@ -183,3 +183,58 @@ body:has(#lbGo) .testBadge{display:none}
 
 #chSlow[hidden],#chOops[hidden],#chCombo[hidden],#chCount[hidden],#chDbg[hidden]{display:none!important}
 .chCall .chLv span{white-space:nowrap}
+/* ---------- home: 4 tiles in a 2x2 grid ---------- */
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tiles .tile{min-height:0;padding:12px 14px}.tiles .tile .art{min-height:0}
+.tiles .tile .art .buddy{height:118px}.tiles .tile .art .mv{height:118px!important}
+.rrTile{height:132px;width:auto;max-width:100%;border-radius:18px;display:block}
+/* ---------- How many players? ---------- */
+#count{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 32px;background:radial-gradient(circle at 50% 0%,#1D2A3A,#0B0D10 70%)}
+#count[hidden]{display:none!important}
+.pcTop{display:flex;align-items:center;gap:20px;width:min(1000px,100%)}
+.pcSay{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.pcBud{width:96px;height:110px;flex:none}.pcBud .buddy{width:100%;height:100%}
+.pcGame{font-size:26px;color:var(--neon)}.pcSay h1{font-size:clamp(46px,6vw,72px);line-height:1;margin:0}
+.pcGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;width:min(1000px,100%)}
+.pcBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:230px;border-radius:30px;background:#1B222B;border:5px solid #3A4654;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.45);cursor:pointer}
+.pcBtn b{font-size:110px;line-height:.9;color:var(--neon)}.pcBtn small{font-size:22px;font-weight:700;color:var(--ink2)}
+.pcBtn .figs{display:flex;gap:6px}.pcBtn .figs i{width:22px;height:22px;border-radius:50%;border:3px solid #0B0D10}
+.pcBtn:not(.off):active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.45)}.pcBtn:not(.off):hover{border-color:var(--neon)}
+.pcBtn.off{opacity:.38;cursor:not-allowed;box-shadow:none}.pcBtn.off b{color:#8B97A3}.pcBtn.off small{color:#FFB13D}
+.pcTip{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:12px;font-size:22px;color:#CFE3F5;min-height:48px;text-align:center}
+.pcTip>span svg{width:30px;height:30px;vertical-align:middle}
+.pcTip .pill{font-size:20px}
+.lbN{background:#1B222B;border:3px solid #3A4654;border-radius:20px;padding:8px 16px;font-size:26px;color:var(--ink2);white-space:nowrap}
+/* ---------- Rocket Race ---------- */
+#stage.rocket #cv{width:64%}
+.rpanel{position:absolute;top:0;right:0;bottom:0;width:36%;background:#070A1C;border-left:5px solid #2C3845;pointer-events:none}
+.rpanel canvas{position:absolute;inset:0;width:100%;height:100%}
+.rpanel::after{content:'';position:absolute;inset:0;pointer-events:none}
+#stage.tension .rpanel::after{box-shadow:inset 0 0 0 6px rgba(255,216,77,.9),inset 0 0 60px rgba(255,180,40,.35)}
+.rrCenter{position:absolute;left:0;right:0;top:40%;display:flex;justify-content:center;pointer-events:none}
+.rrCount{width:150px;height:150px;border-radius:50%;background:var(--neon);color:#0B0D10;display:flex;align-items:center;justify-content:center;font-size:108px;border:6px solid #0B0D10;box-shadow:0 8px 0 #4E6B12}
+.rrCount.go{width:auto;height:auto;padding:10px 30px;border-radius:90px;font-size:clamp(44px,5vw,70px);background:#FFD84D;box-shadow:0 8px 0 #9A6A00;white-space:nowrap}
+.rrView{display:flex;align-items:center;gap:10px;background:rgba(11,13,16,.92);border:5px solid #FFB13D;border-radius:30px;padding:10px 20px;font:800 clamp(26px,2.8vw,38px) 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#FFD9A0;max-width:92%;text-align:center}
+.rrView.ok{border-color:#3DDC6E;color:#3DDC6E}.rrView svg{width:40px;height:40px;flex:none}
+.rrHud{position:absolute;left:0;top:0;bottom:0;width:64%;pointer-events:none}.rrHud>*{pointer-events:auto}
+.rrHud .roundTag{position:absolute;left:16px;top:14px;background:rgba(11,13,16,.86);border:4px solid #C6FF3D;border-radius:22px;padding:6px 20px;font-size:34px;box-shadow:0 5px 0 rgba(0,0,0,.4);pointer-events:none}
+#stage.tension .rrHud .roundTag{border-color:#FFD84D}
+.rrQuit{position:absolute;right:16px;top:14px;width:64px;height:64px;min-height:64px;border-radius:50%;padding:0;opacity:.9}
+.rrCheer{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:8px;max-width:calc(100% - 24px);pointer-events:none}
+.rrCheer[hidden]{display:none!important}
+.rrCheer .bud{height:104px;flex:none}.rrCheer .bud .buddy{height:100%;width:auto}
+.rrCheer .bub{background:#fff;color:#0B0D10;border:4px solid #0B0D10;border-radius:22px;padding:6px 18px;margin-bottom:18px;min-width:0}
+.rrCheer .bub b{display:block;font-size:clamp(26px,2.9vw,38px);line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rrCheer .bub span{display:block;font-size:20px;font-weight:700;color:#334}
+.rrCheer .bub span[hidden]{display:none}
+.rdbg{position:absolute;left:10px;top:92px;background:rgba(0,0,0,.8);border:3px solid #FFB13D;border-radius:14px;padding:8px 12px;font:600 15px/1.35 ui-monospace,Menlo,monospace;color:#FFE2B8;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;max-width:calc(100% - 20px);pointer-events:none}
+.rdbg b{color:#fff}
+.rrWin{position:absolute;inset:0;background:#05070F}
+.rrWin canvas{position:absolute;inset:0;width:100%;height:100%}
+.landTitle{position:absolute;left:50%;top:26px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.landTitle b{display:block;font-size:clamp(52px,6.5vw,84px);line-height:1;color:#FFD84D;-webkit-text-stroke:10px #0B0D10;paint-order:stroke fill}
+.landTitle span{display:block;font-size:36px;color:#fff;margin-top:8px;text-shadow:0 3px 0 #0B0D10}
+.rrHero{position:absolute;left:66%;bottom:8%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.rrHero svg{height:min(34vh,280px);width:auto}
+.rrHero .who{background:var(--c);border:4px solid #0B0D10;border-radius:99px;padding:2px 22px;font-size:36px;color:#fff;display:flex;align-items:center;gap:6px}.rrHero .who.y{color:#0B0D10}.rrHero .who svg{height:30px;width:30px}
+.rrNext{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);min-height:76px;font-size:32px}
+.rrAuto{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);color:#AEB8C2;font-size:16px}

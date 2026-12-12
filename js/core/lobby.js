@@ -8,20 +8,19 @@ const PTLobby=(()=>{
   try{d.returnValue='';d.showModal();setTimeout(()=>{i.focus();i.select()},50)}catch(e){res(null)}})}
  function run(ctx,o={}){return new Promise(resolve=>{
   const prev=o.prev||[];let L;
-  function make(){const n=ctx.test?1:(ctx.state.count||o.count||4);ctx.state.count=ctx.test?ctx.state.count:n;
+  function make(){const n=ctx.test?1:Math.max(o.min||1,ctx.state.count||o.count||4);ctx.state.count=ctx.test?ctx.state.count:n;
    const s=PTPlayers.create(n,{joined:!!o.autoJoin});s.forEach((x,i)=>{const p=prev[i];if(p&&!ctx.test){x.name=p.name;x.level=p.level}});
    L={slots:s,phase:'join',ask:-1,step:null,manual:null,noVoice:false,said:{}};ctx.state.lobby=L;ctx.setNumPoses(ctx.test?1:4);render()}
   const lay=ctx.layer;
   function render(){const t=ctx.test;
    lay.innerHTML=`<div class="bar"><button class="btn ghost round" id="lbBack" aria-label="Home">${PTArt.ICON.back}</button>
     <div class="say"><div class="mini">${PTArt.buddy('wave')}</div><div class="t C" id="lbSay"></div><div class="ic">${PTArt.ICON.hand}</div></div>
-    ${t?'':`<div class="seg" id="lbCount">${[1,2,3,4].map(k=>`<button data-n="${k}" aria-pressed="${k===L.slots.length}">${k}</button>`).join('')}</div>`}
+    ${t?'':`<div class="lbN C" id="lbN">${L.slots.length} ${L.slots.length>1?'players':'player'}</div>`}
     <button class="pill ${t?'on':''}" id="lbTest">${PTArt.ICON.bug}${t?'Test: ON':'Test mode'}</button>
     <button class="btn" id="lbGo" disabled>Go! ${PTArt.ICON.play}</button></div>
     <div class="cards" id="lbCards">${L.slots.map(cardHTML).join('')}</div><div class="hint" id="lbHint" hidden></div>`;
    lay.querySelector('#lbBack').onclick=()=>{PTVoice.stop();ctx.home()};
    lay.querySelector('#lbTest').onclick=()=>{if(L.phase!=='join')return;ctx.setTest(!ctx.test);make()};
-   lay.querySelectorAll('#lbCount button').forEach(b=>b.onclick=()=>{if(L.phase!=='join')return;ctx.state.count=+b.dataset.n;make()});
    lay.querySelector('#lbGo').onclick=go;wire();update()}
   function cardHTML(s){return `<div class="card" data-i="${s.id}" style="--c:${s.color.hex}"><div class="nm"><span class="dot"></span><button class="name" data-act="name">${esc(s.name)}</button></div>
    <div class="lv">${LV.map(([k,l])=>`<button class="lvl" data-act="lvl" data-l="${k}" aria-pressed="${s.level===k}">${PTArt.LEVEL[k]}<small>${l}</small></button>`).join('')}</div>

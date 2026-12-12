@@ -14,7 +14,7 @@ const PT=(()=>{
  function setTest(on){test=!!on;try{localStorage.setItem('ptTest',test?'1':'0')}catch(e){}document.body.classList.toggle('test',test);
   const b=$('btnTest');b.innerHTML=PTArt.ICON.bug+(test?'Test mode: ON':'Test mode');b.classList.toggle('on',test);b.setAttribute('aria-pressed',test)}
  function setMuteBtn(){$('btnMute').innerHTML=PTVoice.muted?PTArt.ICON.mute:PTArt.ICON.sound}
- function show(id){['home','stage'].forEach(s=>$(s).hidden=s!==id);state.screen=id}
+ function show(id){['home','stage','count'].forEach(s=>$(s).hidden=s!==id);state.screen=id}
  async function keepAwake(){try{if(navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
  // --- synthetic people (demo / automated tests only: ?synth=1) ---
  const SY={people:null,auto:{},rng:PTSynth.rng(11)};
@@ -43,8 +43,23 @@ const PT=(()=>{
   if(f.synth)dets.forEach((d,i)=>PTStage.drawPerson(PTStage.toScreen(d.lm),i));
   frameFn&&frameFn(f,dets);PTStage.drawFx()}
  function goHome(){SY.custom=null;PTVoice.stop();PTPose.stop();frameFn=null;state.round=null;state.lobby=null;state.game=null;$('layer').innerHTML='';$('stage').className='scr';try{wake&&wake.release()}catch(e){}wake=null;show('home')}
+ // --- "How many players?" (skipped in test mode: always 1 player) ---
+ function pickCount(g){return new Promise(res=>{const P=g.players||{min:1,max:4},el=$('count');
+  const fig=n=>Array.from({length:n},(_,i)=>`<i style="background:${PTPlayers.COLORS[i].hex}"></i>`).join('');
+  el.innerHTML=`<header class="pcTop"><button class="btn ghost round" id="pcBack" aria-label="Back">${PTArt.ICON.back}</button>
+   <div class="pcSay"><div class="pcBud">${PTArt.buddy('wave',{talk:true})}</div><div><div class="C pcGame">${g.title}</div><h1 class="C">How many players?</h1></div></div></header>
+   <div class="pcGrid" id="pcGrid">${[1,2,3,4].map(n=>{const off=n<P.min||n>P.max;return `<button class="pcBtn${off?' off':''}" data-n="${n}" ${off?'disabled aria-disabled="true"':''} aria-label="${n} player${n>1?'s':''}">
+    <b class="C">${n}</b><span class="figs">${fig(n)}</span><small>${off?(n<P.min?'Solo: use Test mode':'Too many'):(n===1?'player':'players')}</small></button>`}).join('')}</div>
+   <div class="pcTip">${P.tip?`<span>${PTArt.ICON.hand}</span>${P.tip}`:''}${P.min>1?` <button class="pill" id="pcTest">${PTArt.ICON.bug}Playing alone? Test mode</button>`:''}</div>`;
+  show('count');state.screen='count';
+  const done=v=>{PTVoice.stop();res(v)};
+  $('pcBack').onclick=()=>done(null);
+  el.querySelectorAll('.pcBtn:not(.off)').forEach(b=>b.onclick=()=>done(+b.dataset.n));
+  const t=$('pcTest');if(t)t.onclick=()=>{setTest(true);done('test')};
+  PTVoice.say('How many players?')})}
  async function openGame(id){if(starting)return;starting=true;PTSfx.unlock();PTVoice.prime();
   const g=games.find(x=>x.id===id);state.game=id;$('layer').innerHTML='';
+  if(!test){const n=await pickCount(g);if(n==null){starting=false;goHome();return}if(n!=='test')state.count=n;if(state.game!==id){starting=false;return}}
   const ctx={get test(){return test},setTest:v=>{setTest(v)},fast:opts.fast,synth:opts.synth,state,stage:PTStage,layer:$('layer'),stageEl:$('stage'),
    setFrame:fn=>{frameFn=fn},get last(){return last},home:goHome,startStage,setNumPoses:n=>PTPose.setNumPoses(n),SY};
   PTVoice.setScale(opts.fast);starting=false;try{await g.start(ctx)}catch(e){console.error(e);showError('Something went wrong: '+(e&&e.message))}}
